@@ -13,7 +13,7 @@ function entryPanel(e, del, noClient) {
   return `<div class="panel ${w ? 'warn' : ''}">
     <div class="main"><div class="title"><strong>${esc(noClient ? e.item : e.client)}</strong>${e.sewer ? `<span class="tag">by ${esc(e.sewer)}</span>` : ''}</div>
       <div class="muted">${noClient ? '' : esc(e.item) + ', '}${esc(e.color)}, ${esc(e.size)}</div></div>
-    <div class="r"><strong>${missing ? tr('rate.needed') : peso(e.qty * r.price)}</strong><div class="muted">${e.qty} Ã— ${missing ? 'â€”' : peso(r.price)}</div></div>
+    <div class="r"><strong>${missing ? tr('rate.needed') : peso(e.qty * r.price)}</strong><div class="muted">${e.qty} × ${missing ? '—' : peso(r.price)}</div></div>
     ${del ? `<button class="trash" data-act="ask" data-id="${e.id}" aria-label="${tr('aria.delete')}">${TRASH}</button>` : ''}
     ${w ? `<div class="confirm" role="alert"><p>${WARN}<span>${tr('entry.deleteAsk')}</span></p>
       <button class="btn" data-act="keep">${tr('entry.keep')}</button>
@@ -58,7 +58,7 @@ function mySalaryView() {
     const rows = bySupplier[supplier].slice().sort((x, y) => y.date.localeCompare(x.date) || y.id - x.id);
     return `<div class="grp"><div class="sup-head"><strong>${esc(supplier)}</strong><span>${peso(rows.reduce((sum, e) => sum + e.qty * e.pay, 0))}</span></div><div class="kids">` +
       rows.map(e => `<div class="slog"><div><div>${esc(e.item)}</div><div class="muted">${esc(e.color)}, ${esc(e.size)}, ${dayLabel(e.date)}</div></div>
-        <div class="r"><strong>${peso(e.qty * e.pay)}</strong><div class="muted">${e.qty.toLocaleString()} ${tr('unit.pcs')} Ã— ${peso(e.pay)}</div></div></div>`).join('') + '</div></div>';
+        <div class="r"><strong>${peso(e.qty * e.pay)}</strong><div class="muted">${e.qty.toLocaleString()} ${tr('unit.pcs')} × ${peso(e.pay)}</div></div></div>`).join('') + '</div></div>';
   }).join('');
   const p = periods[a], st = p && (p.statements || []).find(x => x.sewer_id === me.id);
   const foot = st ? `<button class="fin-btn" data-act="slip" data-self="1">${DLI}${tr('btn.dlSlip')}</button>`
@@ -106,7 +106,7 @@ function myFinanceDetail(list) {
   const logs = Object.keys(grouped).sort().map(supplier => `<div class="grp"><div class="sup-head"><strong>${esc(supplier)}</strong></div><div class="kids">` +
     grouped[supplier].slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).map(e =>
       `<div class="slog"><div><div>${esc(e.item)}</div><div class="muted">${esc(e.color)}, ${esc(e.size)}, ${dayLabel(e.date)}</div></div>
-      <div class="r"><strong>${peso(e.qty * e.pay)}</strong><div class="muted">${e.qty.toLocaleString()} ${tr('unit.pcs')} Ã— ${peso(e.pay)}</div></div></div>`).join('') +
+      <div class="r"><strong>${peso(e.qty * e.pay)}</strong><div class="muted">${e.qty.toLocaleString()} ${tr('unit.pcs')} × ${peso(e.pay)}</div></div></div>`).join('') +
     '</div></div>').join('');
   return `<h2 style="margin-top:32px;font-size:1.2rem">${title}</h2>
     <div class="stats"><div class="stat"><span class="muted">${tr('fin.earnings')}</span><b>${peso(total)}</b></div><div class="stat"><span class="muted">${tr('unit.piecesCap')}</span><b>${pieces.toLocaleString()}</b></div></div>
@@ -210,7 +210,7 @@ function openReceipt(kind, n) {
       const l = sup[c].sort((x, y) => y.date.localeCompare(x.date) || y.id - x.id);
       return `<div class="grp"><div class="sup-head"><strong>${esc(c)}</strong><span>${peso(l.reduce((t, x) => t + x.qty * x.pay, 0))}</span></div><div class="kids">` +
         l.map(x => `<div class="slog"><div><div>${esc(x.item)}</div><div class="muted">${esc(x.color)}, ${esc(x.size)}, ${dayLabel(x.date)}</div></div>
-          <div class="r"><strong>${peso(x.qty * x.pay)}</strong><div class="muted">${x.qty} ${tr('unit.pcs')} Ã— ${peso(x.pay)}</div></div></div>`).join('') + '</div></div>';
+          <div class="r"><strong>${peso(x.qty * x.pay)}</strong><div class="muted">${x.qty} ${tr('unit.pcs')} × ${peso(x.pay)}</div></div></div>`).join('') + '</div></div>';
     }).join('');
     foot = periods[a] ? `<button class="fin-btn" data-act="slip" data-n="${esc(n)}">${DLI}${tr('btn.dlSlip')}</button>`
       : '<p class="muted fin-note">' + tr('fin.notFinalSlip') + '</p>';
@@ -223,7 +223,7 @@ function openReceipt(kind, n) {
   }
   const pieces = rows.reduce((t, x) => t + x.qty, 0);
   $('receipt-dlg').innerHTML = `<button class="onboarding-close" data-act="receipt-close" aria-label="${tr('aria.close')}">&times;</button>
-    <div class="rc-head"><div class="rc-brand">Tally</div><div class="rc-name">${esc(n)}</div><div class="muted">${weekText(ws)} Â· ${pieces.toLocaleString()} ${tr('unit.pieces')}</div></div>
+    <div class="rc-head"><div class="rc-brand">Tally</div><div class="rc-name">${esc(n)}</div><div class="muted">${weekText(ws)} · ${pieces.toLocaleString()} ${tr('unit.pieces')}</div></div>
     <div class="rc-body">${body || '<p class="empty">' + tr('fin.nothingWeek') + '</p>'}</div>
     <div class="rc-foot"><div class="rc-total"><span>${kind === 'sewer' ? tr('fin.totalPay') : tr('fin.total')}</span><span>${peso(total)}</span></div>${foot}</div>`;
   $('receipt-dlg').showModal();
@@ -251,7 +251,7 @@ function openReopenSheet() {
 async function runSheet(act, label, fn) {
   const btn = $('fin-dlg').querySelector(`[data-act="${act}"]`);
   btn.disabled = true; btn.textContent = label;
-  if (await fn(swWeek)) { if (window.TUTORIAL) TUTORIAL.event('fin-done'); /* TUTORIAL */ $('fin-dlg').close(); render(); } else { btn.disabled = false; btn.textContent = label.replace('â€¦', '').replace('Finalizing', 'Finalize').replace('Reopening', 'Reopen'); }
+  if (await fn(swWeek)) { if (window.TUTORIAL) TUTORIAL.event('fin-done'); /* TUTORIAL */ $('fin-dlg').close(); render(); } else { btn.disabled = false; btn.textContent = label.replace('…', '').replace('Finalizing', 'Finalize').replace('Reopening', 'Reopen'); }
 }
 
 // ---- Payslip images ----
@@ -260,7 +260,7 @@ function statementSection(st, withHead) {
   (st.lines || []).forEach(l => (by[l.supplier] = by[l.supplier] || []).push(l));
   return {head: withHead ? {name: st.sewer_name, total: peso(Number(st.total)), sub: Number(st.pieces).toLocaleString() + ' ' + tr('unit.pieces')} : null,
     groups: Object.keys(by).sort(textCmp).map(sup => ({s: sup, rows: by[sup].map(l => ({a: l.item,
-      b: [l.color, l.size].filter(v => v && v !== 'Any').join(', ') + (l.color === 'Any' && l.size === 'Any' ? '' : ' Â· ') + Number(l.qty).toLocaleString() + ' Ã— ' + peso(Number(l.pay)),
+      b: [l.color, l.size].filter(v => v && v !== 'Any').join(', ') + (l.color === 'Any' && l.size === 'Any' ? '' : ' · ') + Number(l.qty).toLocaleString() + ' × ' + peso(Number(l.pay)),
       c: peso(Number(l.qty) * Number(l.pay))}))}))};
 }
 async function drawSheet(o) {
@@ -275,7 +275,7 @@ async function drawSheet(o) {
   h += 230;
   const c = document.createElement('canvas'); c.width = Wd; c.height = h;
   const x = c.getContext('2d');
-  const fit = (t, w) => { while (t.length > 1 && x.measureText(t).width > w) t = t.slice(0, -2) + 'â€¦'; return t; };
+  const fit = (t, w) => { while (t.length > 1 && x.measureText(t).width > w) t = t.slice(0, -2) + '…'; return t; };
   x.fillStyle = '#fff'; x.fillRect(0, 0, Wd, h);
   x.strokeStyle = '#111'; x.lineCap = 'round'; x.lineWidth = 6;
   [[10, 11, 10.9, 38], [19, 10, 18.3, 39.5], [28, 12.5, 28.8, 37], [37, 10, 36.8, 38.5], [2.5, 37, 45.5, 12]].forEach(l => {
@@ -354,10 +354,10 @@ async function downloadSupplierSlip(d) {
   });
   const groups = [{s: d.n, rows: Object.values(by).sort((x, y) => textCmp(x.item, y.item) || textCmp(x.color, y.color) || sizeRank(x.size) - sizeRank(y.size)).map(r => ({
     a: r.item,
-    b: [r.color, r.size].filter(v => v && v !== 'Any').join(', ') + (r.color === 'Any' && r.size === 'Any' ? '' : ' Â· ') + r.qty.toLocaleString() + ' Ã— ' + peso(r.price),
+    b: [r.color, r.size].filter(v => v && v !== 'Any').join(', ') + (r.color === 'Any' && r.size === 'Any' ? '' : ' · ') + r.qty.toLocaleString() + ' × ' + peso(r.price),
     c: peso(r.qty * r.price)}))}];
   const total = rows.reduce((t, x) => t + cmp(x), 0), pieces = rows.reduce((t, x) => t + x.qty, 0);
-  const c = await drawSheet({title: tr('sheet.statement'), name: d.n, sub: weekText(spWeek) + ', ' + addDays(spWeek, 6).getFullYear() + ' Â· ' + pieces.toLocaleString() + ' ' + tr('unit.pieces'),
+  const c = await drawSheet({title: tr('sheet.statement'), name: d.n, sub: weekText(spWeek) + ', ' + addDays(spWeek, 6).getFullYear() + ' · ' + pieces.toLocaleString() + ' ' + tr('unit.pieces'),
     sections: [{head: null, groups}], totalLabel: tr('fin.total'), total: peso(total), foot: tr('sheet.finalizedOn') + finDate(p)});
   saveCanvas(c, `Tally-statement-${d.n.replace(/\s+/g, '-')}-${key}.png`);
 }
@@ -391,7 +391,7 @@ function sewerTree(list) {
     const total = l.reduce((t, r) => t + r.qty * r.price, 0);
     return `<div class="grp sm"><div class="sup-head"><strong>${esc(n || tr('sal.noSewerName'))}</strong><span>${peso(total)}</span></div><div class="kids">` +
       l.map(r => `<div class="slog"><div><div>${esc(r.item)}</div><div class="muted">${esc(r.color)}, ${esc(r.size)}</div></div>
-        <div class="r"><strong>${peso(r.qty * r.price)}</strong><div class="muted">${r.qty.toLocaleString()} Ã— ${peso(r.price)}</div></div></div>`).join('') + '</div></div>';
+        <div class="r"><strong>${peso(r.qty * r.price)}</strong><div class="muted">${r.qty.toLocaleString()} × ${peso(r.price)}</div></div></div>`).join('') + '</div></div>';
   }).join('');
 }
 function suppliersView() {
@@ -421,10 +421,10 @@ function setupView() {
   return `<h1 class="page-title">${tr('nav.setup')}</h1>
     <p class="muted">${tr('setup.manage')}</p>
     <section class="setup-section"><div class="bar"><h2>${tr('setup.needs')} <span class="tag">${missing.length}</span></h2></div>
-      ${missing.length ? missing.map(c => `<div class="rate-card missing"><div><strong>${esc(c.supplier)}</strong><div class="muted">${esc(c.item)} Â· ${esc(c.size)}</div></div><button class="primary" data-act="rate-edit" data-supplier="${esc(c.supplier)}" data-item="${esc(c.item)}" data-size="${esc(c.size)}">${tr('setup.setRate')}</button></div>`).join('') : '<p class="empty">' + tr('setup.allSet') + '</p>'}
+      ${missing.length ? missing.map(c => `<div class="rate-card missing"><div><strong>${esc(c.supplier)}</strong><div class="muted">${esc(c.item)} · ${esc(c.size)}</div></div><button class="primary" data-act="rate-edit" data-supplier="${esc(c.supplier)}" data-item="${esc(c.item)}" data-size="${esc(c.size)}">${tr('setup.setRate')}</button></div>`).join('') : '<p class="empty">' + tr('setup.allSet') + '</p>'}
     </section>
     <section class="setup-section"><div class="bar"><h2>${tr('setup.priceTitle')}</h2><button class="btn" data-act="rate-add">${tr('setup.addRate')}</button></div>
-      ${rateRows.length ? rateRows.map(r => `<div class="rate-card"><div><strong>${esc(r.supplier)}</strong><div class="muted">${esc(r.item)} Â· ${esc(r.size)}</div></div><div class="r"><strong>${peso(r.price)}</strong><div class="muted">${tr('rate.payShort')} ${peso(r.pay)}</div></div><button class="btn" data-act="rate-edit" data-supplier="${esc(r.supplier)}" data-item="${esc(r.item)}" data-size="${esc(r.size)}">${tr('common.edit')}</button></div>`).join('') : '<p class="empty">' + tr('setup.noRates') + '</p>'}
+      ${rateRows.length ? rateRows.map(r => `<div class="rate-card"><div><strong>${esc(r.supplier)}</strong><div class="muted">${esc(r.item)} · ${esc(r.size)}</div></div><div class="r"><strong>${peso(r.price)}</strong><div class="muted">${tr('rate.payShort')} ${peso(r.pay)}</div></div><button class="btn" data-act="rate-edit" data-supplier="${esc(r.supplier)}" data-item="${esc(r.item)}" data-size="${esc(r.size)}">${tr('common.edit')}</button></div>`).join('') : '<p class="empty">' + tr('setup.noRates') + '</p>'}
     </section>${cards('item', tr('setup.items'))}${cards('size', tr('setup.sizes'))}${cards('color', tr('setup.colors'))}${cards('supplier', tr('setup.suppliers'))}`;
 }
 let settingsFrom = 'log', settingsSection = 'general';
@@ -450,13 +450,13 @@ function settingsRow(label, hint, ctrl, stack) {
 }
 // A whole tappable row: icon badge, title, hint and a chevron (no separate button that repeats the title)
 function settingsAction(icon, title, hint, act, tone) {
-  return `<button class="set-action${tone ? ' ' + tone : ''}" data-act="${act}"><span class="act-ico">${SET_ICO[icon]}</span><span class="act-text"><strong>${esc(title)}</strong>${hint ? `<span class="muted">${esc(hint)}</span>` : ''}</span><span class="act-go" aria-hidden="true">â€º</span></button>`;
+  return `<button class="set-action${tone ? ' ' + tone : ''}" data-act="${act}"><span class="act-ico">${SET_ICO[icon]}</span><span class="act-text"><strong>${esc(title)}</strong>${hint ? `<span class="muted">${esc(hint)}</span>` : ''}</span><span class="act-go" aria-hidden="true">›</span></button>`;
 }
 function settingsView() {
   const t = I18N.t, owner = isOwner();
   if (!SETTINGS_SECTIONS.includes(settingsSection)) settingsSection = 'general';
   const sec = settingsSection, role = owner ? t('role.owner') : t('role.sewer');
-  const tile = (act, v, on, main, extra) => `<button class="set-tile${on ? ' on' : ''}" data-act="${act}" data-v="${v}" aria-pressed="${on}">${extra || ''}<span class="tile-main">${esc(main)}</span><span class="tile-check" aria-hidden="true">âœ“</span></button>`;
+  const tile = (act, v, on, main, extra) => `<button class="set-tile${on ? ' on' : ''}" data-act="${act}" data-v="${v}" aria-pressed="${on}">${extra || ''}<span class="tile-main">${esc(main)}</span><span class="tile-check" aria-hidden="true">✓</span></button>`;
   let body = '';
   if (sec === 'general') {
     const lang = I18N.lang(), size = I18N.textSize();
@@ -478,7 +478,7 @@ function settingsView() {
     body = `<div class="set-group">${settingsAction('play', t('settings.tutorial.replay'), t('set.tutorial.hint'), 'tutorial-start')}</div>
     <div class="set-card about-card"><span class="about-logo">${TALLY_MARK}</span><div><strong>Tally</strong><span class="muted">${esc(t('settings.about.text'))}</span></div></div>`;
   }
-  return `<div class="set-page"><button class="btn settings-back" data-act="settings-back">â† ${esc(t('common.back'))}</button>
+  return `<div class="set-page"><button class="btn settings-back" data-act="settings-back">← ${esc(t('common.back'))}</button>
     <div class="set-head"><span class="set-head-ico">${SET_ICO[sec]}</span><div><p class="set-kicker muted">${esc(t('settings.title'))}</p><h1 class="page-title set-title">${esc(t('set.nav.' + sec))}</h1><p class="muted set-sub">${esc(t('set.sub.' + sec))}</p></div></div>
     ${body}</div>`;
 }
@@ -532,7 +532,7 @@ function renderTopbar() {
     </span><details class="profile-menu">
     <summary><span class="avatar">${esc(me.name[0].toUpperCase())}</span><span class="profile-name">${esc(me.name)}</span></summary>
     <div class="profile-popover">
-      <strong>${esc(me.name)} <span class="muted">Â· ${isOwner() ? t('role.owner') : t('role.sewer')}</span></strong>
+      <strong>${esc(me.name)} <span class="muted">· ${isOwner() ? t('role.owner') : t('role.sewer')}</span></strong>
       <button class="menu-btn" data-act="settings"><span class="menu-ico">${SET_ICO.settings}</span><span>${esc(t('menu.settings'))}</span></button>
       ${demoMode ? `<button class="menu-btn" data-act="demo-exit"><span class="menu-ico">${SET_ICO.demo}</span><span>${esc(t('menu.demoExit'))}</span></button>` : `<button class="menu-btn" data-act="logout"><span class="menu-ico">${SET_ICO.logout}</span><span>${esc(t('menu.logout'))}</span></button>`}
     </div>

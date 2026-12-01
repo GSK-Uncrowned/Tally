@@ -1,0 +1,12 @@
+# Tally – Garment Production & Sewer Payroll Tracker
+
+URL: https://tally-khenszn.site/
+
+Tally is a sewing production and income tracker for garment workshops, tailors, and sewers.
+
+## Core features
+
+- Daily sewing logs
+- Piece-rate salary calculation
+- Supplier totals
+- Business finance tracking

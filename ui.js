@@ -86,7 +86,7 @@ function renderWizard() {
   const s = WIZARD_STEPS[wizard.step], values = wizardOptions(s.kind);
   const selected = wizard.values[s.key];
   const cards = values.map(v => `<button class="choice-card ${selected === v ? 'selected' : ''}" data-act="wizard-choice" data-key="${s.key}" data-value="${esc(v)}">${esc(v)}</button>`).join('');
-  const other = `<button class="choice-card other ${wizard.other ? 'selected' : ''}" data-act="wizard-other" data-key="${s.key}"><span class="other-icon">ï¼‹</span>${tr('wiz.other')}</button>`;
+  const other = `<button class="choice-card other ${wizard.other ? 'selected' : ''}" data-act="wizard-other" data-key="${s.key}"><span class="other-icon">＋</span>${tr('wiz.other')}</button>`;
   const custom = wizard.other ? `<input class="in wizard-other-input" id="wizard-other-input" placeholder="${tr('wiz.new_' + s.key)}" value="${esc(selected || '')}" autofocus>` : '';
   const qty = s.kind === 'quantity' ? `<input class="in wizard-quantity" id="wizard-quantity" type="number" min="1" inputmode="numeric" placeholder="${tr('wiz.qty')}" value="${esc(selected || '')}" autofocus>` : '';
   $('wizard').innerHTML = `<button type="button" class="wizard-close" data-act="close-wizard" aria-label="${tr('wiz.close')}">&times;</button>
@@ -230,8 +230,8 @@ document.addEventListener('click', ev => {
   else if (d.act === 'fin-open') { openFinalizeSheet(); return; }
   else if (d.act === 'reopen-open') { openReopenSheet(); return; }
   else if (d.act === 'fin-close') { $('fin-dlg').close(); return; }
-  else if (d.act === 'fin-go') { runSheet('fin-go', 'Finalizingâ€¦', finalizeWeek); return; }
-  else if (d.act === 'reopen-go') { runSheet('reopen-go', 'Reopeningâ€¦', reopenWeek); return; }
+  else if (d.act === 'fin-go') { runSheet('fin-go', 'Finalizing…', finalizeWeek); return; }
+  else if (d.act === 'reopen-go') { runSheet('reopen-go', 'Reopening…', reopenWeek); return; }
   else if (d.act === 'slip') { if (window.TUTORIAL && TUTORIAL.interceptDownload()) return; /* TUTORIAL */ downloadSlip(d); return; }
   else if (d.act === 'sup-slip') { downloadSupplierSlip(d); return; }
   else if (d.act === 'sum') { if (window.TUTORIAL && TUTORIAL.interceptDownload()) return; /* TUTORIAL */ downloadSummary(); return; }
@@ -308,7 +308,7 @@ let editingRate = null;
 function openRateDialog(supplier = '', item = '', size = '') {
   editingRate = {supplier, item, size};
   const r = rates.find(x => rateKey(x.supplier, x.item, x.size) === rateKey(supplier, item, size));
-  $('rate-context').textContent = `${supplier || 'Supplier'} Â· ${item || 'Item'} Â· ${size || 'Size'}`;
+  $('rate-context').textContent = `${supplier || 'Supplier'} · ${item || 'Item'} · ${size || 'Size'}`;
   $('r-price').value = r ? r.price : '';
   $('r-pay').value = r ? r.pay : '';
   $('rate-err').textContent = '';

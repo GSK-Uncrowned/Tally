@@ -41,8 +41,8 @@ function showOnboardingChoices() {
   $('onboarding-title').textContent = tr('onb.title');
   document.querySelector('.onboarding-panel').classList.remove('name-mode');
   $('onboarding-content').innerHTML = `<div class="onboarding-actions">
-    <button class="onboarding-card create-card" data-act="create-org"><span class="onboarding-icon">ï¼‹</span><span><strong>${tr('onb.create')}</strong></span><span class="onboarding-arrow">â†’</span></button>
-    <button class="onboarding-card join-card" data-act="join-org"><span class="onboarding-icon">âŒ</span><span><strong>${tr('onb.join')}</strong></span><span class="onboarding-arrow">â†’</span></button>
+    <button class="onboarding-card create-card" data-act="create-org"><span class="onboarding-icon">＋</span><span><strong>${tr('onb.create')}</strong></span><span class="onboarding-arrow">→</span></button>
+    <button class="onboarding-card join-card" data-act="join-org"><span class="onboarding-icon">⌁</span><span><strong>${tr('onb.join')}</strong></span><span class="onboarding-arrow">→</span></button>
   </div>`;
   if (pendingInvite) showJoinOrganization();
 }
@@ -203,7 +203,7 @@ function openInviteModal() {
   x.setAttribute('aria-label', 'Close');
   $('onboarding-title').textContent = tr('inv.title');
   $('onboarding-status').textContent = '';
-  $('onboarding-content').innerHTML = '<div class="invite-code-display"><span>' + tr('inv.code') + '</span><div class="invite-qr invite-wait">' + loaderHTML('Tally', true) + '</div><strong>Â·Â·Â·</strong></div>';
+  $('onboarding-content').innerHTML = '<div class="invite-code-display"><span>' + tr('inv.code') + '</span><div class="invite-qr invite-wait">' + loaderHTML('Tally', true) + '</div><strong>···</strong></div>';
   $('onboarding').hidden = false;
 }
 function showInvite(token, expiresAt) {
@@ -277,7 +277,7 @@ function confirmationRedirectUrl() {
 function showConfirmation(email) {
   const panel = document.querySelector('.confirm-panel');
   panel.classList.remove('loading');
-  $('confirm-icon').textContent = 'âœ‰';
+  $('confirm-icon').textContent = '✉';
   $('confirm-title').textContent = tr('auth.checkEmail');
   $('confirm-message').innerHTML = tr('auth.confirmMsg');
   $('confirm-email').textContent = email;
@@ -324,7 +324,7 @@ async function resendConfirmation() {
   }
   const button = document.querySelector('[data-act="auth-resend"]');
   button.disabled = true;
-  $('confirm-status').textContent = 'Sendingâ€¦';
+  $('confirm-status').textContent = 'Sending…';
   const {error} = await sb.auth.resend({type: 'signup', email, options: {emailRedirectTo: confirmationRedirectUrl()}});
   button.disabled = false;
   $('confirm-status').textContent = error ? error.message : tr('auth.resent');

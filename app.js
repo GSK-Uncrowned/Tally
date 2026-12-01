@@ -7,7 +7,7 @@ const weekStart = d => { const t = parse(ymd(d)); return addDays(t, -((t.getDay(
 const short = d => d.toLocaleDateString(loc(), {month:'short', day:'numeric'});
 const peso = n => {
   n = Math.round(n * 100) / 100;
-  return 'Ã¢â€šÂ±' + (Number.isInteger(n) ? n.toLocaleString('en-PH') : n.toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2}));
+  return '₱' + (Number.isInteger(n) ? n.toLocaleString('en-PH') : n.toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2}));
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tr = k => I18N.t(k);
@@ -140,20 +140,20 @@ async function reopenWeek(ws) {
 }
 const LOCKI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const DLI = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-const weekText = ws => short(ws) + ' Ã¢â‚¬â€œ ' + short(addDays(ws, 6));
+const weekText = ws => short(ws) + ' – ' + short(addDays(ws, 6));
 function weekNav(act, s) {
   const cur = s >= weekStart(new Date()), p = periods[ymd(s)];
-  const pill = p ? `<span class="wk-pill on">${LOCKI}Finalized Ã‚Â· ${short(new Date(p.finalized_at))}</span>` : `<span class="wk-pill">${cur ? tr('wk.inProgress') : tr('wk.notFinal')}</span>`;
-  return `<div class="weekbar"><button class="wk-arr" data-act="${act}" data-d="-1" aria-label="${tr('aria.prev')}">Ã¢â‚¬Â¹</button>
+  const pill = p ? `<span class="wk-pill on">${LOCKI}Finalized · ${short(new Date(p.finalized_at))}</span>` : `<span class="wk-pill">${cur ? tr('wk.inProgress') : tr('wk.notFinal')}</span>`;
+  return `<div class="weekbar"><button class="wk-arr" data-act="${act}" data-d="-1" aria-label="${tr('aria.prev')}">‹</button>
     <div class="wl">${weekText(s)}<br>${pill}</div>
-    <button class="wk-arr" data-act="${act}" data-d="1" aria-label="${tr('aria.next')}" ${cur ? 'disabled' : ''}>Ã¢â‚¬Âº</button></div>`;
+    <button class="wk-arr" data-act="${act}" data-d="1" aria-label="${tr('aria.next')}" ${cur ? 'disabled' : ''}>›</button></div>`;
 }
 function monthNav() {
   const current = new Date();
   const isCurrentMonth = month.getFullYear() === current.getFullYear() && month.getMonth() === current.getMonth();
-  return `<div class="weekbar"><button class="wk-arr" data-act="mshift" data-d="-1" aria-label="${tr('aria.prevMonth')}">Ã¢â‚¬Â¹</button>
+  return `<div class="weekbar"><button class="wk-arr" data-act="mshift" data-d="-1" aria-label="${tr('aria.prevMonth')}">‹</button>
     <div class="wl">${month.toLocaleDateString(loc(), {month:'long', year:'numeric'})}</div>
-    <button class="wk-arr" data-act="mshift" data-d="1" aria-label="${tr('aria.nextMonth')}" ${isCurrentMonth ? 'disabled' : ''}>Ã¢â‚¬Âº</button></div>`;
+    <button class="wk-arr" data-act="mshift" data-d="1" aria-label="${tr('aria.nextMonth')}" ${isCurrentMonth ? 'disabled' : ''}>›</button></div>`;
 }
 function catalogValues(kind) {
   const values = new Set(catalog[kind] || []);

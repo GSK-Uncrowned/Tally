@@ -8,6 +8,7 @@ body{margin:0;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--
 body:has(dialog[open]){overflow:hidden}
 #mesh-background{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.24;animation:mesh-breathe 18s ease-in-out infinite}
 .app{position:relative;z-index:1}
+.seo-overview{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .auth-screen .app{visibility:hidden}
 .loading-screen .app{visibility:hidden}
 #busy{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg)}
