@@ -1,0 +1,254 @@
+/* ==========================================================================
+   TALLY CHRISTMAS THEME  (round 1: colors, snow caps, string lights, font;
+                           round 2: flat characters; round 3: falling snow)
+   Everything here only applies while <html class="christmas"> is set.
+   To remove: delete the "christmas" class from <html> in index.html (quick off),
+   or delete this file and its <link> tags (full removal). style.css is untouched.
+   Dark / light follows the device setting, same as the normal site.
+
+   Palette:  cranberry #c8102e  ·  pine #1f6b3f  ·  gold #f2c14e  ·  frost #f3f7f4
+   ========================================================================== */
+
+/* ---------- 1. Colors (light = default, dark = device dark mode) ---------- */
+html.christmas {
+  --bg: #f3f7f4; --surface: #fbfdfc; --ink: #12241b; --muted: #5a7065;
+  --line: #d3e2d9; --hl: #e4eee8;
+  --accent: #c8102e; --accent-ink: #fff;
+  --accent-text: #c8102e;
+  --pine: #1f6b3f;
+  --mark: #d9a21b;
+  --flake: #8fb8d6;
+
+  /* Icicles hanging under a button, one with a drop frozen mid-fall */
+  --icicles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30' viewBox='0 0 48 30' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4fcff'/%3E%3Cstop offset='1' stop-color='%2379cdf5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H48V4H45L43.5 10Q42 13 40.5 10L39 4H36L34.8 7Q33 9 31.2 7L30 4H28L25.8 18Q24 22 22.2 18L20 4H17L15.5 11Q14 14 12.5 11L11 4H9L7.5 7Q6 9.5 4.5 7L3 4H0z' fill='url(%23i)'/%3E%3Cpath d='M48 4H45L43.5 10Q42 13 40.5 10L39 4H36L34.8 7Q33 9 31.2 7L30 4H28L25.8 18Q24 22 22.2 18L20 4H17L15.5 11Q14 14 12.5 11L11 4H9L7.5 7Q6 9.5 4.5 7L3 4H0' fill='none' stroke='%235aaee0' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M24 24.2C22.6 26 22.2 27.2 22.2 28a1.8 1.8 0 0 0 3.6 0C25.8 27.2 25.4 26 24 24.2z' fill='url(%23i)' stroke='%235aaee0' stroke-width='1'/%3E%3Cpath d='M14 15.2C13.2 16.2 13 16.8 13 17.3a1 1 0 0 0 2 0C15 16.8 14.8 16.2 14 15.2z' fill='url(%23i)' stroke='%235aaee0' stroke-width='.9'/%3E%3Cpath d='M23.2 6L23.6 16M13.3 6L13.7 10' stroke='%23fff' stroke-width='1' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E");
+
+  /* A strand of colored bulbs hung from the top of a popup */
+  --lights: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='24' viewBox='0 0 112 24'%3E%3Cpath d='M0 3Q14 10 28 3Q42 10 56 3Q70 10 84 3Q98 10 112 3' fill='none' stroke='%237d9086' stroke-width='1.3'/%3E%3Cg id='b'%3E%3Crect x='12' y='6' width='4' height='4' rx='1' fill='%235d6f66'/%3E%3Cpath d='M14 10c-3.200 0-4.600 3.200-4.600 5.800 0 2.800 2 4.600 4.600 4.600s4.600-1.800 4.600-4.600C18.600 13.200 17.200 10 14 10z' fill='%23e8334a'/%3E%3Cellipse cx='12.300' cy='15' rx='1' ry='1.800' fill='%23fff' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(28 0)'%3E%3Crect x='12' y='6' width='4' height='4' rx='1' fill='%235d6f66'/%3E%3Cpath d='M14 10c-3.200 0-4.600 3.200-4.600 5.800 0 2.800 2 4.600 4.600 4.600s4.600-1.800 4.600-4.600C18.600 13.200 17.200 10 14 10z' fill='%23f2c14e'/%3E%3Cellipse cx='12.300' cy='15' rx='1' ry='1.800' fill='%23fff' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(56 0)'%3E%3Crect x='12' y='6' width='4' height='4' rx='1' fill='%235d6f66'/%3E%3Cpath d='M14 10c-3.200 0-4.600 3.200-4.600 5.800 0 2.800 2 4.600 4.600 4.600s4.600-1.800 4.600-4.600C18.600 13.200 17.200 10 14 10z' fill='%2336b26c'/%3E%3Cellipse cx='12.300' cy='15' rx='1' ry='1.800' fill='%23fff' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate(84 0)'%3E%3Crect x='12' y='6' width='4' height='4' rx='1' fill='%235d6f66'/%3E%3Cpath d='M14 10c-3.200 0-4.600 3.200-4.600 5.800 0 2.800 2 4.600 4.600 4.600s4.600-1.800 4.600-4.600C18.600 13.200 17.200 10 14 10z' fill='%233b9bf0'/%3E%3Cellipse cx='12.300' cy='15' rx='1' ry='1.800' fill='%23fff' opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  html.christmas:root {
+    --bg: #09130f; --surface: #102019; --ink: #f2efe6; --muted: #92ad9f;
+    --line: #1d3a2e; --hl: #15291f;
+    --accent: #dc2a41; --accent-ink: #fff;
+    --accent-text: #dc2a41;
+    --pine: #4cc27f;
+    --mark: #f2c14e;
+    --flake: #fff;
+  }
+}
+
+html.christmas .loading-screen #busy { background: var(--bg); }
+html.christmas .loading-screen #busy .tl { color: var(--ink); }
+html.christmas dialog::backdrop { background: rgba(5, 14, 10, .6); }
+/* No dark fade strip behind the floating finalize button */
+html.christmas .fin-bar { background: none; }
+html.christmas :focus-visible { outline-color: var(--accent-text); }
+
+/* ---------- 2. Accent on buttons and the active tab ---------- */
+html.christmas .primary,
+html.christmas .fab,
+html.christmas .fin-btn,
+html.christmas .btn.on,
+html.christmas nav button[aria-current=page] {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+  border-color: var(--accent) !important;
+}
+html.christmas nav button:hover { color: var(--accent-text); }
+
+
+/* Squish when pressed */
+html.christmas .primary,
+html.christmas .fab { transition: transform .15s cubic-bezier(.3, 1.6, .5, 1); }
+html.christmas .primary:active,
+html.christmas .fab:active { transform: scale(1.04, .9); }
+
+/* ---------- 3. Icicles on buttons, lights on popups ---------- */
+
+/* Icicles hanging under buttons (frozen mid-drip) */
+html.christmas .primary,
+html.christmas .fab { position: relative; }
+html.christmas .fab { position: fixed; } /* keep the floating button floating */
+html.christmas .primary::after,
+html.christmas .fab::after {
+  content: ""; position: absolute; left: 10px; right: 10px; top: calc(100% - 2px); height: 30px;
+  background: var(--icicles) 0 0 / 48px 30px; background-repeat: round no-repeat;
+  /* fade the ice out at both ends so it melts into the button curve instead of stopping abruptly */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  pointer-events: none;
+  animation: xmas-twinkle 3.4s ease-in-out infinite;
+}
+/* Pill-shaped buttons (Add entry, login/signup, finalize dialog): start the ice past the end curves */
+html.christmas .fab::after { left: 18px; right: 18px; top: calc(100% - 3px); }
+html.christmas .authbox .primary::after,
+html.christmas .fin-actions .primary::after { left: 18px; right: 18px; top: calc(100% - 3px); }
+html.christmas .primary:disabled::after { opacity: .45; animation: none; }
+
+/* A strand of lights hanging from the top edge of popups */
+html.christmas dialog,
+html.christmas .confirm-panel { position: relative; padding-top: 30px; }
+html.christmas dialog { position: fixed; }
+html.christmas dialog::before,
+html.christmas .confirm-panel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 24px;
+  border-radius: 20px 20px 0 0;
+  background: var(--lights) center top / 112px 24px repeat-x;
+  pointer-events: none;
+  animation: xmas-twinkle 2.6s ease-in-out infinite;
+}
+
+/* ---------- 4. Festive font: wordmark and page titles only ---------- */
+html.christmas .brand-word,
+html.christmas .tl-word,
+html.christmas .page-title {
+  font-family: "Lobster", "Gochi Hand", cursive;
+  font-weight: 400; letter-spacing: .01em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+}
+html.christmas .brand-word,
+html.christmas .tl-word { color: var(--accent-text); }
+html.christmas .page-title { color: var(--pine); }
+html.christmas nav .brand { font-size: 2.1rem; letter-spacing: .01em; }
+html.christmas .tl-word { font-size: 2.5rem; }
+html.christmas .tl-word.long { font-size: 1.6rem; }
+
+/* The tally-mark logo goes gold */
+html.christmas .brand svg,
+html.christmas .auth-brand svg,
+html.christmas .tl svg { color: var(--mark); }
+
+/* ---------- 5. Accessibility and small screens ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.christmas *::before, html.christmas *::after { animation: none !important; }
+  html.christmas .primary, html.christmas .fab { transition: none; }
+}
+
+/* ==========================================================================
+   ROUND 2: flat characters (CSS only, no JS). Delete from here down to drop them.
+   ========================================================================== */
+html.christmas {
+  --tree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 54'%3E%3Cg stroke='%2314281f' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='18' y='46' width='8' height='6.500' rx='1' fill='%238a5a2b'/%3E%3Cpath d='M22 27L40 47H4z' fill='%232f8f55'/%3E%3Cpath d='M22 18L36 36H8z' fill='%233aa163'/%3E%3Cpath d='M22 10L32 25H12z' fill='%2347b574'/%3E%3Cpath d='M22 .8l2.200 4.300 4.800.7-3.500 3.300.8 4.700-4.300-2.300-4.300 2.300.8-4.700L15 5.800l4.800-.7z' fill='%23f2c14e'/%3E%3C/g%3E%3Ccircle cx='20' cy='22' r='1.800' fill='%23e8334a'/%3E%3Ccircle cx='15' cy='40' r='2' fill='%23f2c14e'/%3E%3Ccircle cx='28' cy='33' r='2' fill='%23e8334a'/%3E%3Ccircle cx='30' cy='43' r='1.800' fill='%233b9bf0'/%3E%3C/svg%3E");
+  --gift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 38'%3E%3Cg stroke='%2314281f' stroke-width='1.800' stroke-linejoin='round'%3E%3Crect x='5' y='17' width='30' height='19' rx='2' fill='%23e8334a'/%3E%3Crect x='3' y='11' width='34' height='8' rx='2' fill='%23c8102e'/%3E%3Crect x='17' y='11' width='6' height='25' fill='%23f2c14e'/%3E%3Cpath d='M20 11C13 11 9 5 12.500 3 16 1 20 6 20 11zM20 11C27 11 31 5 27.500 3 24 1 20 6 20 11z' fill='%23f2c14e'/%3E%3C/g%3E%3C/svg%3E");
+  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 46'%3E%3Cpath d='M15 0v14' stroke='%238a9a91' stroke-width='1.400'/%3E%3Crect x='11.500' y='12.500' width='7' height='5' rx='1.200' fill='%23f2c14e' stroke='%2314281f' stroke-width='1.300'/%3E%3Ccircle cx='15' cy='30.500' r='12.500' fill='%23e8334a' stroke='%2314281f' stroke-width='1.500'/%3E%3Cpath d='M3 28c7 4.500 17 4.500 24 0' fill='none' stroke='%23fff' stroke-width='2.200' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M4.500 34c6 3.500 15 3.500 21 0' fill='none' stroke='%23f2c14e' stroke-width='1.600' stroke-linecap='round'/%3E%3Cellipse cx='9.800' cy='24' rx='1.800' ry='3.200' fill='%23fff' opacity='.5' transform='rotate(25 9.800 24)'/%3E%3C/svg%3E");
+  --snowman: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 56'%3E%3Cpath d='M19 40L7 33M7 33l-2-5M7 33l-5 1M41 40l12-7M53 33l2-5M53 33l5 1' fill='none' stroke='%236b4a2b' stroke-width='2.200' stroke-linecap='round'/%3E%3Cg stroke='%2314281f' stroke-width='1.800' stroke-linejoin='round'%3E%3Ccircle cx='30' cy='42' r='12.500' fill='%23fff'/%3E%3Ccircle cx='30' cy='22' r='10' fill='%23fff'/%3E%3Crect x='19' y='30' width='22' height='5' rx='2.500' fill='%232f8f55'/%3E%3Crect x='34' y='33' width='5' height='10' rx='2' fill='%232f8f55'/%3E%3Cpath d='M20 14a10 10 0 0 1 20 0z' fill='%23c8102e'/%3E%3Crect x='19' y='12.500' width='22' height='4' rx='2' fill='%23fff'/%3E%3Ccircle cx='30' cy='3.500' r='3' fill='%23fff'/%3E%3Cpath d='M30 23l7 1.800-7 1.800z' fill='%23ff7a1a' stroke-width='1'/%3E%3C/g%3E%3Cg fill='%2314281f'%3E%3Ccircle cx='26' cy='21' r='1.300'/%3E%3Ccircle cx='34' cy='21' r='1.300'/%3E%3Ccircle cx='30' cy='40' r='1.500'/%3E%3Ccircle cx='30' cy='46.500' r='1.500'/%3E%3C/g%3E%3C/svg%3E");
+  --sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z' fill='%23f2c14e' stroke='%23b8860b' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --present: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill-rule='evenodd' d='M1 5h12v2.400H1zM2 8h10v5.500H2zM6.200 5h1.600v8.500H6.200zM7 4.600C5 4.600 3.400 3 4.200 2 5.200 1 7 2.600 7 4.600zM7 4.600c2 0 3.600-1.600 2.800-2.600C8.800 1 7 2.600 7 4.600z'/%3E%3C/svg%3E");
+}
+@keyframes xmas-twinkle { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.3) saturate(1.2); } }
+@keyframes xmas-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(242, 193, 78, 0)); }
+  50% { filter: drop-shadow(0 0 9px rgba(242, 193, 78, .7)); }
+}
+@keyframes xmas-swing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes xmas-spark-l {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.3) rotate(0); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% - 90px), -64px) scale(1) rotate(120deg); }
+}
+@keyframes xmas-spark-r {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.3) rotate(0); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + 90px), -64px) scale(1) rotate(-120deg); }
+}
+
+/* Loading screen: the tree lights up above the logo, a present sits underneath */
+html.christmas #busy .tl:not(.sm)::before {
+  content: ""; width: 44px; height: 54px; margin-bottom: 12px;
+  background: var(--tree) center / contain no-repeat;
+  animation: xmas-glow 2.8s ease-in-out infinite;
+}
+html.christmas #busy .tl:not(.sm)::after {
+  content: ""; width: 34px; height: 32px; margin-top: 14px;
+  background: var(--gift) center / contain no-repeat;
+}
+
+/* Login: an ornament swinging from the top of the card */
+html.christmas .authbox { position: relative; }
+html.christmas .authbox::before {
+  content: ""; position: absolute; top: 0; right: 30px; width: 26px; height: 40px;
+  background: var(--ornament) top center / contain no-repeat;
+  transform-origin: 50% 0; animation: xmas-swing 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Empty lists: a snowman */
+html.christmas .empty::before {
+  content: ""; display: block; width: 60px; height: 56px; margin: 0 auto 12px;
+  background: var(--snowman) center / contain no-repeat;
+}
+
+/* QR scanned: two sparkles drift out instead of the burst (green check stays) */
+html.christmas .ok-burst { display: none; }
+html.christmas .scan-success { position: relative; }
+html.christmas .scan-success::before,
+html.christmas .scan-success::after {
+  content: ""; position: absolute; left: 50%; top: 40px; width: 22px; height: 22px;
+  background: var(--sparkle) center / contain no-repeat; opacity: 0; pointer-events: none;
+  animation: xmas-spark-l 1.1s ease-out .8s forwards;
+}
+html.christmas .scan-success::after { animation-name: xmas-spark-r; }
+
+/* Finalized week: a wrapped present instead of the lock icon (label stays "Finalized") */
+html.christmas .wk-pill svg { display: none; }
+html.christmas .wk-pill.on::before {
+  content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 4px; vertical-align: -2px;
+  background: currentColor; -webkit-mask: var(--present) center / contain no-repeat; mask: var(--present) center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.christmas #busy .tl::before, html.christmas .authbox::before { animation: none; }
+  html.christmas .scan-success::before, html.christmas .scan-success::after { animation: none; opacity: 0; }
+}
+
+/* ==========================================================================
+   ROUND 3: falling snow. A click-through snow layer over the whole page
+   (two depths of flakes drifting at different speeds). Delete from here down
+   to remove just the snow and keep everything else.
+   ========================================================================== */
+html.christmas::before,
+html.christmas::after {
+  content: ""; position: fixed; left: -20px; right: -20px; bottom: 0;
+  pointer-events: none; z-index: 2147483000; will-change: transform;
+}
+/* Small, distant flakes */
+html.christmas::before {
+  top: -300px; opacity: .85;
+  background-size: 300px 300px;
+  background-image:
+    radial-gradient(circle at 22px 30px, var(--flake) 1.4px, transparent 2.4px),
+    radial-gradient(circle at 96px 140px, var(--flake) 1.8px, transparent 2.8px),
+    radial-gradient(circle at 170px 70px, var(--flake) 1.4px, transparent 2.4px),
+    radial-gradient(circle at 232px 214px, var(--flake) 1.8px, transparent 2.8px),
+    radial-gradient(circle at 58px 252px, var(--flake) 1.4px, transparent 2.4px),
+    radial-gradient(circle at 272px 122px, var(--flake) 1.8px, transparent 2.8px),
+    radial-gradient(circle at 130px 20px, var(--flake) 1.2px, transparent 2.2px),
+    radial-gradient(circle at 205px 276px, var(--flake) 1.2px, transparent 2.2px);
+  animation: xmas-fall-300 14s linear infinite, xmas-sway 7s ease-in-out infinite alternate;
+}
+/* Larger, closer flakes */
+html.christmas::after {
+  top: -500px; opacity: .8;
+  background-size: 500px 500px;
+  background-image:
+    radial-gradient(circle at 60px 80px, var(--flake) 2.8px, transparent 4.4px),
+    radial-gradient(circle at 212px 300px, var(--flake) 3.2px, transparent 4.8px),
+    radial-gradient(circle at 382px 40px, var(--flake) 2.8px, transparent 4.4px),
+    radial-gradient(circle at 452px 384px, var(--flake) 3.2px, transparent 4.8px),
+    radial-gradient(circle at 140px 442px, var(--flake) 2.8px, transparent 4.4px),
+    radial-gradient(circle at 322px 204px, var(--flake) 3.2px, transparent 4.8px),
+    radial-gradient(circle at 20px 250px, var(--flake) 2.4px, transparent 4px);
+  animation: xmas-fall-500 24s linear infinite, xmas-sway 11s ease-in-out infinite alternate-reverse;
+}
+@keyframes xmas-fall-300 { from { transform: translateY(0); } to { transform: translateY(300px); } }
+@keyframes xmas-fall-500 { from { transform: translateY(0); } to { transform: translateY(500px); } }
+@keyframes xmas-sway { from { translate: -14px 0; } to { translate: 14px 0; } }
+
+/* Reduced motion (a device setting): the flakes stay but stop falling */
+@media (prefers-reduced-motion: reduce) {
+  html.christmas::before, html.christmas::after { animation: none; }
+}
+/* Don't print the snow */
+@media print {
+  html.christmas::before, html.christmas::after { display: none; }
+}
